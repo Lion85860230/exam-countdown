@@ -38,6 +38,12 @@
   .exam .time{font-size:3vw;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.15}
   .exam.now{background:var(--blue-bg);outline:.16vw solid var(--ink2)}
   .exam.done{opacity:.38}
+  /* 每天 5 场时收紧字号，保证 1080p 一屏放得下 */
+  .day.many h2{font-size:3.4vw;padding-bottom:.8vh}
+  .day.many h2 small{font-size:2.2vw;margin-top:.3vh}
+  .day.many .exam{padding:.3vh .4vw;gap:.1vh}
+  .day.many .exam .name{font-size:3vw}
+  .day.many .exam .time{font-size:2vw}
   .exam.now::after{content:"考试中";position:absolute;right:.6vw;top:.3vh;
                    font-size:1.5vw;color:#fff;background:var(--ink2);
                    border-radius:.5vw;padding:.25vh .8vw;letter-spacing:.2vw}
@@ -103,6 +109,11 @@
     .exam{padding:1vh 2vw;gap:.3vh}
     .exam .name{font-size:7.4vw;letter-spacing:0}
     .exam .time{font-size:5.2vw}
+    .day.many h2{font-size:5.6vw}
+    .day.many h2 small{font-size:3.8vw}
+    .day.many .exam{padding:1vh 2vw;gap:.3vh}
+    .day.many .exam .name{font-size:6vw}
+    .day.many .exam .time{font-size:4.4vw}
     .exam.now{outline-width:.4vw}
     .exam.now::after{position:static;font-size:3.6vw;padding:.4vh 2vw;border-radius:1.6vw;
                      margin-top:.5vh;letter-spacing:.1em}
@@ -212,7 +223,7 @@ function renderBoard(){
   Object.keys(days).forEach(function(k){
     var p = k.split('-'), m=+p[0], d=+p[1];
     var w = new Date(YEAR, m-1, d).getDay();
-    html += '<div class="day" id="day-'+m+'-'+d+'"><h2>'+m+'月'+d+'日<small>星期'+WEEK[w]+'</small></h2><div class="exams">';
+    html += '<div class="day'+(days[k].length>3?' many':'')+'" id="day-'+m+'-'+d+'"><h2>'+m+'月'+d+'日<small>星期'+WEEK[w]+'</small></h2><div class="exams">';
     days[k].forEach(function(x,i){
       html += '<div class="exam" id="ex-'+x.m+'-'+x.d+'-'+i+'"><div class="name">'+x.name+'</div>'+
               '<div class="time">'+x.s+' — '+x.e+'</div></div>';
@@ -318,7 +329,8 @@ function refreshMarks(now, cur){
   var isToday = SCHEDULE.some(function(x){ return x.m===now.getMonth()+1 && x.d===now.getDate(); });
   SCHEDULE.forEach(function(x){
     var day = document.getElementById('day-'+x.m+'-'+x.d);
-    if(day) day.className = 'day' + (x.m===now.getMonth()+1 && x.d===now.getDate()? ' today':'');
+    if(day) day.className = 'day' + (day.querySelectorAll('.exam').length>3? ' many':'') +
+                            (x.m===now.getMonth()+1 && x.d===now.getDate()? ' today':'');
   });
 }
 
