@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="考试倒计时">
 <meta name="format-detection" content="telephone=no">
-<title>期中考试日程 · 倒计时屏</title>
+<title>12月联考日程 · 倒计时屏</title>
 <style>
   :root{
     --ink:#123a7a; --ink2:#1c56c4; --blue-bg:#eaf4ff; --line:#c8dcf5;
@@ -136,7 +136,7 @@
 
 <div id="board">
   <header>
-    <h1>高三上学期期中考试 · 日程安排</h1>
+    <h1>高三上12月联考 · 日程安排</h1>
     <div id="clock">--:--:--</div>
   </header>
   <div id="days"></div>
@@ -177,18 +177,18 @@
 <div id="pvHint">预览中：按 Esc 退出</div>
 
 <script>
-/* ====== 考试日程（2026年11月3–5日） ====== */
+/* ====== 考试日程（2026年12月15–16日 · 高三上12月份联考） ====== */
 var YEAR = 2026;
 var SCHEDULE = [
-  {m:11,d:3, name:'物理', s:'08:00', e:'09:30'},
-  {m:11,d:3, name:'政治', s:'10:00', e:'11:30'},
-  {m:11,d:3, name:'语文', s:'14:30', e:'17:00'},
-  {m:11,d:4, name:'化学', s:'08:00', e:'09:30'},
-  {m:11,d:4, name:'历史', s:'10:00', e:'11:30'},
-  {m:11,d:4, name:'数学', s:'14:30', e:'16:30'},
-  {m:11,d:5, name:'生物', s:'08:00', e:'09:30'},
-  {m:11,d:5, name:'地理', s:'10:00', e:'11:30'},
-  {m:11,d:5, name:'英语', s:'14:30', e:'16:30'}
+  {m:12,d:15, name:'语文', s:'07:40', e:'10:10'},
+  {m:12,d:15, name:'物理', s:'10:30', e:'12:00'},
+  {m:12,d:15, name:'数学', s:'14:00', e:'16:00'},
+  {m:12,d:15, name:'政治', s:'16:30', e:'18:00'},
+  {m:12,d:15, name:'地理', s:'19:00', e:'20:30'},
+  {m:12,d:16, name:'历史', s:'08:00', e:'09:30'},
+  {m:12,d:16, name:'生物', s:'10:00', e:'11:30'},
+  {m:12,d:16, name:'外语', s:'14:00', e:'16:00'},
+  {m:12,d:16, name:'化学', s:'16:30', e:'18:00'}
 ];
 function hm(str){ var p=String(str).split(':'); return (+p[0])*60 + (+p[1]); }
 
